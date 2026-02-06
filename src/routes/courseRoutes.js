@@ -1,0 +1,9 @@
+const express = require('express');
+const controller = require('../controllers/courseController');
+
+const router = express.Router();
+
+router.get('/', controller.homePage);
+router.get('/courses/:id', controller.courseDetail);
+
+module.exports = router;

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>EduMarket</h1>
+    <form method="GET" action="/" class="search-form">
+      <input
+        type="text"
+        name="search"
+        value="<%= search %>"
+        placeholder="Kurs, eğitmen veya kategori ara"
+      />
+      <button type="submit">Ara</button>
+    </form>
+  </header>
+
+  <main class="container">
+    <h2>Öne Çıkan Kurslar</h2>
+    <div class="grid">
+      <% if (courses.length === 0) { %>
+        <p class="empty">Arama kriterinize uygun kurs bulunamadı.</p>
+      <% } %>
+
+      <% courses.forEach((course) => { %>
+        <article class="card">
+          <img src="<%= course.image %>" alt="<%= course.title %>" />
+          <div class="card-body">
+            <h3><%= course.title %></h3>
+            <p><strong>Eğitmen:</strong> <%= course.instructor %></p>
+            <p><strong>Kategori:</strong> <%= course.category %></p>
+            <p><strong>Puan:</strong> ⭐ <%= course.rating %> (<%= course.students.toLocaleString('tr-TR') %> öğrenci)</p>
+            <div class="card-footer">
+              <span class="price">₺<%= course.price %></span>
+              <a href="/courses/<%= course.id %>" class="btn">Detaya Git</a>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>

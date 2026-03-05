@@ -1,0 +1,19 @@
+@model HelpDeskMvc.Models.Ticket
+@{
+    ViewBag.Title = "Talep Detayı";
+}
+
+<h1 class="h4 mb-3">Talep #@Model.Id</h1>
+
+<div class="bg-white p-3 border rounded">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Başlık</dt><dd class="col-sm-9">@Model.Title</dd>
+        <dt class="col-sm-3">Açıklama</dt><dd class="col-sm-9">@Model.Description</dd>
+        <dt class="col-sm-3">Kategori</dt><dd class="col-sm-9">@Model.Category</dd>
+        <dt class="col-sm-3">Öncelik</dt><dd class="col-sm-9">@Model.Priority</dd>
+        <dt class="col-sm-3">Durum</dt><dd class="col-sm-9">@Model.Status</dd>
+        <dt class="col-sm-3">Talep Sahibi</dt><dd class="col-sm-9">@Model.RequesterName (@Model.RequesterEmail)</dd>
+        <dt class="col-sm-3">Oluşturma</dt><dd class="col-sm-9">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+        <dt class="col-sm-3">Kapanış</dt><dd class="col-sm-9">@(Model.ClosedAt.HasValue ? Model.ClosedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm") : "-")</dd>
+    </dl>
+</div>

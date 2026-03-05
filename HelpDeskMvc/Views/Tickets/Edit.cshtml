@@ -1,0 +1,39 @@
+@model HelpDeskMvc.Models.Ticket
+@{
+    ViewBag.Title = "Talep Düzenle";
+}
+
+<h1 class="h4 mb-3">Talep Düzenle</h1>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    @Html.HiddenFor(m => m.CreatedAt)
+
+    <div class="row g-3 bg-white p-3 rounded border">
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.Title, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.Priority, new { @class = "form-label" })
+            @Html.EnumDropDownListFor(m => m.Priority, new { @class = "form-select" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.Category, new { @class = "form-label" })
+            @Html.EnumDropDownListFor(m => m.Category, new { @class = "form-select" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.Status, new { @class = "form-label" })
+            @Html.EnumDropDownListFor(m => m.Status, new { @class = "form-select" })
+        </div>
+        <div class="col-12">
+            @Html.LabelFor(m => m.Description, new { @class = "form-label" })
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 5 })
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+        </div>
+    </div>
+}

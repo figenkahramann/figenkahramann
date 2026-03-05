@@ -1,0 +1,45 @@
+@model HelpDeskMvc.ViewModels.TicketCreateViewModel
+@{
+    ViewBag.Title = "Yeni Talep";
+}
+
+<h1 class="h4 mb-3">Yeni Talep Oluştur</h1>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row g-3 bg-white p-3 rounded border">
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.Title, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Title)
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.Category, new { @class = "form-label" })
+            @Html.EnumDropDownListFor(m => m.Category, new { @class = "form-select" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.Priority, new { @class = "form-label" })
+            @Html.EnumDropDownListFor(m => m.Priority, new { @class = "form-select" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.RequesterName, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.RequesterName, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.RequesterName)
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.RequesterEmail, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.RequesterEmail, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.RequesterEmail)
+        </div>
+        <div class="col-12">
+            @Html.LabelFor(m => m.Description, new { @class = "form-label" })
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 5 })
+            @Html.ValidationMessageFor(m => m.Description)
+        </div>
+        <div class="col-12">
+            <button class="btn btn-primary" type="submit">Kaydet</button>
+        </div>
+    </div>
+}
